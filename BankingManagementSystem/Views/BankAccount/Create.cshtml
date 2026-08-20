@@ -1,0 +1,150 @@
+﻿@model BankingManagementSystem.Models.BankAccount
+
+@{
+    ViewData["Title"] = "Open Bank Account";
+
+    var customers =
+        ViewBag.Customers as
+        List<BankingManagementSystem.Models.Customer>;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Open New Bank Account</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="CustomerId"
+                                   class="form-label">
+                                Customer
+                            </label>
+
+                            <select asp-for="CustomerId"
+                                    class="form-select">
+
+                                <option value="">
+                                    -- Select Customer --
+                                </option>
+
+                                @if (customers != null)
+                                {
+                                    foreach (var customer in customers)
+                                    {
+                                        <option value="@customer.Id">
+                                            @customer.FullName
+                                            - @customer.Email
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                            <span asp-validation-for="CustomerId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="AccountNumber"
+                                   class="form-label">
+                                Account Number
+                            </label>
+
+                            <input asp-for="AccountNumber"
+                                   class="form-control"
+                                   placeholder="e.g. 1001002001" />
+
+                            <span asp-validation-for="AccountNumber"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="AccountType"
+                                   class="form-label">
+                                Account Type
+                            </label>
+
+                            <select asp-for="AccountType"
+                                    class="form-select">
+
+                                <option value="Savings">
+                                    Savings
+                                </option>
+
+                                <option value="Current">
+                                    Current
+                                </option>
+
+                                <option value="Business">
+                                    Business
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Opening Balance
+                            </label>
+
+                            <input name="OpeningBalance"
+                                   type="number"
+                                   step="0.01"
+                                   min="0"
+                                   value="0"
+                                   class="form-control" />
+
+                            <small class="text-muted">
+                                Opening balance cannot be negative.
+                            </small>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Open Account
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

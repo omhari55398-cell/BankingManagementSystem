@@ -1,0 +1,114 @@
+﻿@model BankingManagementSystem.Models.BankAccount
+
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Bank Account Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <table class="table">
+
+                        <tr>
+                            <th>Account Number</th>
+                            <td>@Model.AccountNumber</td>
+                        </tr>
+
+                        <tr>
+                            <th>Customer</th>
+                            <td>
+                                @Model.Customer?.FullName
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>
+                                @Model.Customer?.Email
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Account Type</th>
+                            <td>@Model.AccountType</td>
+                        </tr>
+
+                        <tr>
+                            <th>Balance</th>
+                            <td>
+                                <strong class="text-success">
+                                    ₹@Model.Balance.ToString("N2")
+                                </strong>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Opened</th>
+                            <td>
+                                @Model.OpenedAt.ToString(
+                                    "dd-MM-yyyy HH:mm")
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="Transaction"
+                   asp-action="Deposit"
+                   asp-route-accountId="@Model.Id"
+                   class="btn btn-success">
+                    Deposit
+                </a>
+
+                <a asp-controller="Transaction"
+                   asp-action="Withdraw"
+                   asp-route-accountId="@Model.Id"
+                   class="btn btn-warning">
+                    Withdraw
+                </a>
+
+                <a asp-controller="Transaction"
+                   asp-action="History"
+                   asp-route-accountId="@Model.Id"
+                   class="btn btn-info">
+                    Transaction History
+                </a>
+
+            </div>
+
+            <hr />
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                Edit
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

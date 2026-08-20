@@ -1,0 +1,132 @@
+﻿@model BankingManagementSystem.Models.BankAccount
+
+@{
+    ViewData["Title"] = "Edit Bank Account";
+
+    var customers =
+        ViewBag.Customers as
+        List<BankingManagementSystem.Models.Customer>;
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-warning">
+                    <h4 class="mb-0">Edit Bank Account</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Edit" method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Customer
+                            </label>
+
+                            <select asp-for="CustomerId"
+                                    class="form-select">
+
+                                @if (customers != null)
+                                {
+                                    foreach (var customer in customers)
+                                    {
+                                        <option value="@customer.Id">
+                                            @customer.FullName
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="AccountNumber"
+                                   class="form-label">
+                            </label>
+
+                            <input asp-for="AccountNumber"
+                                   class="form-control" />
+
+                            <span asp-validation-for="AccountNumber"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="AccountType"
+                                   class="form-label">
+                            </label>
+
+                            <select asp-for="AccountType"
+                                    class="form-select">
+
+                                <option value="Savings">
+                                    Savings
+                                </option>
+
+                                <option value="Current">
+                                    Current
+                                </option>
+
+                                <option value="Business">
+                                    Business
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="alert alert-info">
+                            Current balance:
+                            <strong>
+                                ₹@Model.Balance.ToString("N2")
+                            </strong>
+
+                            <br />
+
+                            Balance ko yahan manually edit nahi kiya ja
+                            sakta. Deposit/Withdraw se balance change hoga.
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Update Account
+                        </button>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

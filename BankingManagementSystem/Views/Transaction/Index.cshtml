@@ -1,0 +1,76 @@
+﻿@model IEnumerable<BankingManagementSystem.Models.Transaction>
+
+@{
+    ViewData["Title"] = "Transactions";
+}
+<div class="container mt-4">
+    <div class="mb-4">
+        <h2>All Transactions</h2>
+        <p class="text-muted">Complete banking transaction history</p>
+    </div>
+    <div class="card shadow">
+         <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Date</th>
+                            <th>Account</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var transaction in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @transaction.TransactionDate
+                                    .ToString("dd-MM-yyyy HH:mm")
+                                </td>
+                                <td>
+                                    @transaction.BankAccount
+                                    ?.AccountNumber
+                                </td>
+                                <td>
+                                    @transaction.BankAccount
+                                    ?.Customer?.FullName
+                                </td>
+                                <td>
+
+                                    @if (transaction.TransactionType== "Deposit")
+                                    {
+                                        <span class="badge bg-success">Deposit</span>
+                                    }
+                                    else if (transaction.TransactionType== "Withdraw")
+                                    {
+                                        <span class="badge bg-danger">Withdraw</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-primary">@transaction.TransactionType</span>
+                                    }
+
+                                </td>
+                                <td>
+                                    ₹@transaction.Amount.ToString("N2")
+                                </td>
+                                <td>
+                                    ₹@transaction
+                                    .BalanceAfterTransaction
+                                    .ToString("N2")
+                                </td>
+                                <td>
+                                    @transaction.Description
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
